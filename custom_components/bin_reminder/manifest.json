@@ -1,7 +1,7 @@
 {
   "domain": "bin_reminder",
   "name": "Bin Reminder",
-  "codeowners": [],
+  "codeowners": ["@DavideMarzatico"],
   "config_flow": true,
   "documentation": "https://github.com/DavideMarzatico/ha-bin-reminder",
   "integration_type": "service",
