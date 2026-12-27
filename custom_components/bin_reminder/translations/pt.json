@@ -1,0 +1,151 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Notificações",
+        "description": "Onde enviar os lembretes e a que horas avisar na véspera.",
+        "data": {
+          "name": "Nome",
+          "notify_service": "Serviço de notificação (app móvel)",
+          "evening_time": "Hora da notificação da véspera"
+        },
+        "data_description": {
+          "notify_service": "Escolha o serviço notify.mobile_app_* do seu telefone.",
+          "evening_time": "A esta hora recebe a lista da recolha de amanhã."
+        }
+      },
+      "waste": {
+        "title": "Resíduos e contentores",
+        "description": "Liste todos os tipos de resíduo recolhidos (separados por vírgulas, p. ex. papel, orgânico, vidro). Depois indique quais exigem colocar um contentor na rua; os restantes (p. ex. sacos) aparecem apenas na notificação.",
+        "data": {
+          "waste_types": "Tipos de resíduo",
+          "bin_types": "Tipos que exigem contentor"
+        }
+      },
+      "schedule": {
+        "title": "Calendário semanal",
+        "description": "Escolha os resíduos recolhidos em cada dia da semana. Deixe vazio um dia sem recolha.",
+        "data": {
+          "mon": "Segunda-feira",
+          "tue": "Terça-feira",
+          "wed": "Quarta-feira",
+          "thu": "Quinta-feira",
+          "fri": "Sexta-feira",
+          "sat": "Sábado",
+          "sun": "Domingo"
+        }
+      },
+      "presence": {
+        "title": "Lembrete para recolher o contentor",
+        "description": "Opcional. Escolha uma entidade que indique se está em casa (pessoa, rastreador, sensor…). O lembrete para recolher o contentor é enviado quando estiver em casa. Deixe vazio para o receber a uma hora fixa.",
+        "data": {
+          "presence_entity": "Entidade de presença (opcional)"
+        }
+      },
+      "tracking": {
+        "title": "Verificação de presença",
+        "description": "A partir da hora de início, a entidade é verificada a intervalos regulares até ao fim do dia. Assim que indicar que está em casa, o lembrete é enviado.",
+        "data": {
+          "pickup_time": "Começar a verificar às",
+          "check_interval": "Verificar a cada (minutos)",
+          "home_states": "Estados que significam «em casa»"
+        },
+        "data_description": {
+          "home_states": "Separados por vírgulas, sem distinguir maiúsculas de minúsculas. Use home para uma pessoa ou rastreador, on para um sensor binário, ou o estado exato do seu sensor (p. ex. o nome de uma zona)."
+        }
+      },
+      "fixed_time": {
+        "title": "Hora do lembrete",
+        "description": "Sem uma entidade de presença, o lembrete para recolher o contentor é enviado a esta hora.",
+        "data": {
+          "pickup_time": "Hora do lembrete"
+        }
+      }
+    },
+    "error": {
+      "notify_not_found": "Serviço de notificação não encontrado.",
+      "no_waste": "Introduza pelo menos um tipo de resíduo.",
+      "bin_not_in_waste": "Cada tipo com contentor tem de constar também nos tipos de resíduo."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Notificações",
+        "description": "Onde enviar os lembretes e a que horas avisar na véspera.",
+        "data": {
+          "notify_service": "Serviço de notificação (app móvel)",
+          "evening_time": "Hora da notificação da véspera"
+        },
+        "data_description": {
+          "notify_service": "Escolha o serviço notify.mobile_app_* do seu telefone.",
+          "evening_time": "A esta hora recebe a lista da recolha de amanhã."
+        }
+      },
+      "waste": {
+        "title": "Resíduos e contentores",
+        "description": "Liste todos os tipos de resíduo recolhidos (separados por vírgulas, p. ex. papel, orgânico, vidro). Depois indique quais exigem colocar um contentor na rua; os restantes (p. ex. sacos) aparecem apenas na notificação.",
+        "data": {
+          "waste_types": "Tipos de resíduo",
+          "bin_types": "Tipos que exigem contentor"
+        }
+      },
+      "schedule": {
+        "title": "Calendário semanal",
+        "description": "Escolha os resíduos recolhidos em cada dia da semana. Deixe vazio um dia sem recolha.",
+        "data": {
+          "mon": "Segunda-feira",
+          "tue": "Terça-feira",
+          "wed": "Quarta-feira",
+          "thu": "Quinta-feira",
+          "fri": "Sexta-feira",
+          "sat": "Sábado",
+          "sun": "Domingo"
+        }
+      },
+      "presence": {
+        "title": "Lembrete para recolher o contentor",
+        "description": "Opcional. Escolha uma entidade que indique se está em casa (pessoa, rastreador, sensor…). O lembrete para recolher o contentor é enviado quando estiver em casa. Deixe vazio para o receber a uma hora fixa.",
+        "data": {
+          "presence_entity": "Entidade de presença (opcional)"
+        }
+      },
+      "tracking": {
+        "title": "Verificação de presença",
+        "description": "A partir da hora de início, a entidade é verificada a intervalos regulares até ao fim do dia. Assim que indicar que está em casa, o lembrete é enviado.",
+        "data": {
+          "pickup_time": "Começar a verificar às",
+          "check_interval": "Verificar a cada (minutos)",
+          "home_states": "Estados que significam «em casa»"
+        },
+        "data_description": {
+          "home_states": "Separados por vírgulas, sem distinguir maiúsculas de minúsculas. Use home para uma pessoa ou rastreador, on para um sensor binário, ou o estado exato do seu sensor (p. ex. o nome de uma zona)."
+        }
+      },
+      "fixed_time": {
+        "title": "Hora do lembrete",
+        "description": "Sem uma entidade de presença, o lembrete para recolher o contentor é enviado a esta hora.",
+        "data": {
+          "pickup_time": "Hora do lembrete"
+        }
+      }
+    },
+    "error": {
+      "notify_not_found": "Serviço de notificação não encontrado.",
+      "no_waste": "Introduza pelo menos um tipo de resíduo.",
+      "bin_not_in_waste": "Cada tipo com contentor tem de constar também nos tipos de resíduo."
+    }
+  },
+  "entity": {
+    "switch": {
+      "bin_out": {
+        "name": "Contentor na rua"
+      }
+    },
+    "sensor": {
+      "next_collection": {
+        "name": "Próxima recolha"
+      }
+    }
+  }
+}

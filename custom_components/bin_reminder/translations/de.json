@@ -1,0 +1,151 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Benachrichtigungen",
+        "description": "Wohin die Erinnerungen gesendet werden und wann du am Vortag benachrichtigt wirst.",
+        "data": {
+          "name": "Name",
+          "notify_service": "Benachrichtigungsdienst (Mobile App)",
+          "evening_time": "Uhrzeit der Benachrichtigung am Vorabend"
+        },
+        "data_description": {
+          "notify_service": "Wähle den Dienst notify.mobile_app_* deines Handys.",
+          "evening_time": "Zu dieser Uhrzeit erhältst du die Liste der Abholungen von morgen."
+        }
+      },
+      "waste": {
+        "title": "Abfall und Tonnen",
+        "description": "Liste alle Abfallarten auf, die abgeholt werden (durch Komma getrennt, z. B. Papier, Bio, Glas). Gib dann an, für welche eine Tonne herausgestellt werden muss; die übrigen (z. B. Säcke) werden nur in der Benachrichtigung aufgeführt.",
+        "data": {
+          "waste_types": "Abfallarten",
+          "bin_types": "Arten mit Tonne"
+        }
+      },
+      "schedule": {
+        "title": "Wochenplan",
+        "description": "Wähle den Abfall, der an jedem Wochentag abgeholt wird. Lass einen Tag leer, wenn nichts abgeholt wird.",
+        "data": {
+          "mon": "Montag",
+          "tue": "Dienstag",
+          "wed": "Mittwoch",
+          "thu": "Donnerstag",
+          "fri": "Freitag",
+          "sat": "Samstag",
+          "sun": "Sonntag"
+        }
+      },
+      "presence": {
+        "title": "Erinnerung zum Hereinholen",
+        "description": "Optional. Wähle eine Entität, die anzeigt, ob du zu Hause bist (Person, Gerätetracker, Sensor …). Die Erinnerung, die Tonne hereinzuholen, wird gesendet, wenn du zu Hause bist. Leer lassen, um sie zu einer festen Uhrzeit zu erhalten.",
+        "data": {
+          "presence_entity": "Anwesenheits-Entität (optional)"
+        }
+      },
+      "tracking": {
+        "title": "Anwesenheitsprüfung",
+        "description": "Ab der Startzeit wird die Entität bis zum Ende des Tages regelmäßig geprüft. Sobald sie dich zu Hause anzeigt, wird die Erinnerung gesendet.",
+        "data": {
+          "pickup_time": "Prüfung beginnt um",
+          "check_interval": "Prüfen alle (Minuten)",
+          "home_states": "Zustände, die „zu Hause“ bedeuten"
+        },
+        "data_description": {
+          "home_states": "Durch Komma getrennt, ohne Beachtung der Groß-/Kleinschreibung. Verwende home für eine Person oder einen Gerätetracker, on für einen Binärsensor oder den genauen Zustand deines Sensors (z. B. einen Zonennamen)."
+        }
+      },
+      "fixed_time": {
+        "title": "Uhrzeit der Erinnerung",
+        "description": "Ohne Anwesenheits-Entität wird die Erinnerung, die Tonne hereinzuholen, zu dieser Uhrzeit gesendet.",
+        "data": {
+          "pickup_time": "Uhrzeit der Erinnerung"
+        }
+      }
+    },
+    "error": {
+      "notify_not_found": "Benachrichtigungsdienst nicht gefunden.",
+      "no_waste": "Gib mindestens eine Abfallart ein.",
+      "bin_not_in_waste": "Jede Tonnenart muss auch in den Abfallarten enthalten sein."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Benachrichtigungen",
+        "description": "Wohin die Erinnerungen gesendet werden und wann du am Vortag benachrichtigt wirst.",
+        "data": {
+          "notify_service": "Benachrichtigungsdienst (Mobile App)",
+          "evening_time": "Uhrzeit der Benachrichtigung am Vorabend"
+        },
+        "data_description": {
+          "notify_service": "Wähle den Dienst notify.mobile_app_* deines Handys.",
+          "evening_time": "Zu dieser Uhrzeit erhältst du die Liste der Abholungen von morgen."
+        }
+      },
+      "waste": {
+        "title": "Abfall und Tonnen",
+        "description": "Liste alle Abfallarten auf, die abgeholt werden (durch Komma getrennt, z. B. Papier, Bio, Glas). Gib dann an, für welche eine Tonne herausgestellt werden muss; die übrigen (z. B. Säcke) werden nur in der Benachrichtigung aufgeführt.",
+        "data": {
+          "waste_types": "Abfallarten",
+          "bin_types": "Arten mit Tonne"
+        }
+      },
+      "schedule": {
+        "title": "Wochenplan",
+        "description": "Wähle den Abfall, der an jedem Wochentag abgeholt wird. Lass einen Tag leer, wenn nichts abgeholt wird.",
+        "data": {
+          "mon": "Montag",
+          "tue": "Dienstag",
+          "wed": "Mittwoch",
+          "thu": "Donnerstag",
+          "fri": "Freitag",
+          "sat": "Samstag",
+          "sun": "Sonntag"
+        }
+      },
+      "presence": {
+        "title": "Erinnerung zum Hereinholen",
+        "description": "Optional. Wähle eine Entität, die anzeigt, ob du zu Hause bist (Person, Gerätetracker, Sensor …). Die Erinnerung, die Tonne hereinzuholen, wird gesendet, wenn du zu Hause bist. Leer lassen, um sie zu einer festen Uhrzeit zu erhalten.",
+        "data": {
+          "presence_entity": "Anwesenheits-Entität (optional)"
+        }
+      },
+      "tracking": {
+        "title": "Anwesenheitsprüfung",
+        "description": "Ab der Startzeit wird die Entität bis zum Ende des Tages regelmäßig geprüft. Sobald sie dich zu Hause anzeigt, wird die Erinnerung gesendet.",
+        "data": {
+          "pickup_time": "Prüfung beginnt um",
+          "check_interval": "Prüfen alle (Minuten)",
+          "home_states": "Zustände, die „zu Hause“ bedeuten"
+        },
+        "data_description": {
+          "home_states": "Durch Komma getrennt, ohne Beachtung der Groß-/Kleinschreibung. Verwende home für eine Person oder einen Gerätetracker, on für einen Binärsensor oder den genauen Zustand deines Sensors (z. B. einen Zonennamen)."
+        }
+      },
+      "fixed_time": {
+        "title": "Uhrzeit der Erinnerung",
+        "description": "Ohne Anwesenheits-Entität wird die Erinnerung, die Tonne hereinzuholen, zu dieser Uhrzeit gesendet.",
+        "data": {
+          "pickup_time": "Uhrzeit der Erinnerung"
+        }
+      }
+    },
+    "error": {
+      "notify_not_found": "Benachrichtigungsdienst nicht gefunden.",
+      "no_waste": "Gib mindestens eine Abfallart ein.",
+      "bin_not_in_waste": "Jede Tonnenart muss auch in den Abfallarten enthalten sein."
+    }
+  },
+  "entity": {
+    "switch": {
+      "bin_out": {
+        "name": "Tonne draußen"
+      }
+    },
+    "sensor": {
+      "next_collection": {
+        "name": "Nächste Abholung"
+      }
+    }
+  }
+}

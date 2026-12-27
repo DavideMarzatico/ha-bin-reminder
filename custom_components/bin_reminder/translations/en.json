@@ -1,0 +1,151 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Notifications",
+        "description": "Where to send the reminders and when to notify you the day before.",
+        "data": {
+          "name": "Name",
+          "notify_service": "Notification service (mobile app)",
+          "evening_time": "Time of the evening-before notification"
+        },
+        "data_description": {
+          "notify_service": "Pick the notify.mobile_app_* service of your phone.",
+          "evening_time": "You get the list of tomorrow's waste at this time."
+        }
+      },
+      "waste": {
+        "title": "Waste and bins",
+        "description": "List every type of waste that is collected (comma separated, e.g. paper, organic, glass). Then list which of them need a bin put out; the others (e.g. bags) are only shown in the notification.",
+        "data": {
+          "waste_types": "Waste types",
+          "bin_types": "Types that need a bin put out"
+        }
+      },
+      "schedule": {
+        "title": "Weekly schedule",
+        "description": "Pick the waste collected on each weekday. Leave a day empty if there is no collection.",
+        "data": {
+          "mon": "Monday",
+          "tue": "Tuesday",
+          "wed": "Wednesday",
+          "thu": "Thursday",
+          "fri": "Friday",
+          "sat": "Saturday",
+          "sun": "Sunday"
+        }
+      },
+      "presence": {
+        "title": "Bring-in reminder",
+        "description": "Optional. Pick an entity that tells whether you are home (person, device tracker, sensor...). The reminder to bring the bin in is sent when you are home. Leave it empty to get the reminder at a fixed time instead.",
+        "data": {
+          "presence_entity": "Presence entity (optional)"
+        }
+      },
+      "tracking": {
+        "title": "Presence tracking",
+        "description": "From the start time on, the entity is checked at regular intervals until the day ends. As soon as it shows you at home, the reminder is sent.",
+        "data": {
+          "pickup_time": "Start checking at",
+          "check_interval": "Check every (minutes)",
+          "home_states": "States meaning \"at home\""
+        },
+        "data_description": {
+          "home_states": "Comma separated, case-insensitive. Use home for a person or device tracker, on for a binary sensor, or the exact state of your sensor (e.g. a zone name)."
+        }
+      },
+      "fixed_time": {
+        "title": "Reminder time",
+        "description": "Without a presence entity, the reminder to bring the bin in is sent at this time.",
+        "data": {
+          "pickup_time": "Reminder time"
+        }
+      }
+    },
+    "error": {
+      "notify_not_found": "Notification service not found.",
+      "no_waste": "Enter at least one waste type.",
+      "bin_not_in_waste": "Every bin type must also be in the waste types."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Notifications",
+        "description": "Where to send the reminders and when to notify you the day before.",
+        "data": {
+          "notify_service": "Notification service (mobile app)",
+          "evening_time": "Time of the evening-before notification"
+        },
+        "data_description": {
+          "notify_service": "Pick the notify.mobile_app_* service of your phone.",
+          "evening_time": "You get the list of tomorrow's waste at this time."
+        }
+      },
+      "waste": {
+        "title": "Waste and bins",
+        "description": "List every type of waste that is collected (comma separated, e.g. paper, organic, glass). Then list which of them need a bin put out; the others (e.g. bags) are only shown in the notification.",
+        "data": {
+          "waste_types": "Waste types",
+          "bin_types": "Types that need a bin put out"
+        }
+      },
+      "schedule": {
+        "title": "Weekly schedule",
+        "description": "Pick the waste collected on each weekday. Leave a day empty if there is no collection.",
+        "data": {
+          "mon": "Monday",
+          "tue": "Tuesday",
+          "wed": "Wednesday",
+          "thu": "Thursday",
+          "fri": "Friday",
+          "sat": "Saturday",
+          "sun": "Sunday"
+        }
+      },
+      "presence": {
+        "title": "Bring-in reminder",
+        "description": "Optional. Pick an entity that tells whether you are home (person, device tracker, sensor...). The reminder to bring the bin in is sent when you are home. Leave it empty to get the reminder at a fixed time instead.",
+        "data": {
+          "presence_entity": "Presence entity (optional)"
+        }
+      },
+      "tracking": {
+        "title": "Presence tracking",
+        "description": "From the start time on, the entity is checked at regular intervals until the day ends. As soon as it shows you at home, the reminder is sent.",
+        "data": {
+          "pickup_time": "Start checking at",
+          "check_interval": "Check every (minutes)",
+          "home_states": "States meaning \"at home\""
+        },
+        "data_description": {
+          "home_states": "Comma separated, case-insensitive. Use home for a person or device tracker, on for a binary sensor, or the exact state of your sensor (e.g. a zone name)."
+        }
+      },
+      "fixed_time": {
+        "title": "Reminder time",
+        "description": "Without a presence entity, the reminder to bring the bin in is sent at this time.",
+        "data": {
+          "pickup_time": "Reminder time"
+        }
+      }
+    },
+    "error": {
+      "notify_not_found": "Notification service not found.",
+      "no_waste": "Enter at least one waste type.",
+      "bin_not_in_waste": "Every bin type must also be in the waste types."
+    }
+  },
+  "entity": {
+    "switch": {
+      "bin_out": {
+        "name": "Bin put out"
+      }
+    },
+    "sensor": {
+      "next_collection": {
+        "name": "Next collection"
+      }
+    }
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Notifications",
+        "description": "Où envoyer les rappels et à quelle heure vous prévenir la veille.",
+        "data": {
+          "name": "Nom",
+          "notify_service": "Service de notification (app mobile)",
+          "evening_time": "Heure de la notification de la veille"
+        },
+        "data_description": {
+          "notify_service": "Choisissez le service notify.mobile_app_* de votre téléphone.",
+          "evening_time": "À cette heure, vous recevez la liste des collectes de demain."
+        }
+      },
+      "waste": {
+        "title": "Déchets et bacs",
+        "description": "Listez tous les types de déchets collectés (séparés par des virgules, p. ex. papier, organique, verre). Indiquez ensuite lesquels nécessitent de sortir un bac ; les autres (p. ex. les sacs) apparaissent seulement dans la notification.",
+        "data": {
+          "waste_types": "Types de déchets",
+          "bin_types": "Types nécessitant un bac"
+        }
+      },
+      "schedule": {
+        "title": "Calendrier hebdomadaire",
+        "description": "Choisissez les déchets collectés chaque jour de la semaine. Laissez vide un jour sans collecte.",
+        "data": {
+          "mon": "Lundi",
+          "tue": "Mardi",
+          "wed": "Mercredi",
+          "thu": "Jeudi",
+          "fri": "Vendredi",
+          "sat": "Samedi",
+          "sun": "Dimanche"
+        }
+      },
+      "presence": {
+        "title": "Rappel pour rentrer le bac",
+        "description": "Facultatif. Choisissez une entité qui indique si vous êtes à la maison (personne, traceur, capteur…). Le rappel pour rentrer le bac est envoyé quand vous êtes chez vous. Laissez vide pour le recevoir à heure fixe.",
+        "data": {
+          "presence_entity": "Entité de présence (facultative)"
+        }
+      },
+      "tracking": {
+        "title": "Suivi de présence",
+        "description": "À partir de l'heure de début, l'entité est vérifiée à intervalles réguliers jusqu'à la fin de la journée. Dès qu'elle indique que vous êtes chez vous, le rappel est envoyé.",
+        "data": {
+          "pickup_time": "Commencer à vérifier à",
+          "check_interval": "Vérifier toutes les (minutes)",
+          "home_states": "États signifiant « à la maison »"
+        },
+        "data_description": {
+          "home_states": "Séparés par des virgules, sans distinction de casse. Utilisez home pour une personne ou un traceur, on pour un capteur binaire, ou l'état exact de votre capteur (p. ex. le nom d'une zone)."
+        }
+      },
+      "fixed_time": {
+        "title": "Heure du rappel",
+        "description": "Sans entité de présence, le rappel pour rentrer le bac est envoyé à cette heure.",
+        "data": {
+          "pickup_time": "Heure du rappel"
+        }
+      }
+    },
+    "error": {
+      "notify_not_found": "Service de notification introuvable.",
+      "no_waste": "Saisissez au moins un type de déchet.",
+      "bin_not_in_waste": "Chaque type avec bac doit aussi figurer parmi les types de déchets."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Notifications",
+        "description": "Où envoyer les rappels et à quelle heure vous prévenir la veille.",
+        "data": {
+          "notify_service": "Service de notification (app mobile)",
+          "evening_time": "Heure de la notification de la veille"
+        },
+        "data_description": {
+          "notify_service": "Choisissez le service notify.mobile_app_* de votre téléphone.",
+          "evening_time": "À cette heure, vous recevez la liste des collectes de demain."
+        }
+      },
+      "waste": {
+        "title": "Déchets et bacs",
+        "description": "Listez tous les types de déchets collectés (séparés par des virgules, p. ex. papier, organique, verre). Indiquez ensuite lesquels nécessitent de sortir un bac ; les autres (p. ex. les sacs) apparaissent seulement dans la notification.",
+        "data": {
+          "waste_types": "Types de déchets",
+          "bin_types": "Types nécessitant un bac"
+        }
+      },
+      "schedule": {
+        "title": "Calendrier hebdomadaire",
+        "description": "Choisissez les déchets collectés chaque jour de la semaine. Laissez vide un jour sans collecte.",
+        "data": {
+          "mon": "Lundi",
+          "tue": "Mardi",
+          "wed": "Mercredi",
+          "thu": "Jeudi",
+          "fri": "Vendredi",
+          "sat": "Samedi",
+          "sun": "Dimanche"
+        }
+      },
+      "presence": {
+        "title": "Rappel pour rentrer le bac",
+        "description": "Facultatif. Choisissez une entité qui indique si vous êtes à la maison (personne, traceur, capteur…). Le rappel pour rentrer le bac est envoyé quand vous êtes chez vous. Laissez vide pour le recevoir à heure fixe.",
+        "data": {
+          "presence_entity": "Entité de présence (facultative)"
+        }
+      },
+      "tracking": {
+        "title": "Suivi de présence",
+        "description": "À partir de l'heure de début, l'entité est vérifiée à intervalles réguliers jusqu'à la fin de la journée. Dès qu'elle indique que vous êtes chez vous, le rappel est envoyé.",
+        "data": {
+          "pickup_time": "Commencer à vérifier à",
+          "check_interval": "Vérifier toutes les (minutes)",
+          "home_states": "États signifiant « à la maison »"
+        },
+        "data_description": {
+          "home_states": "Séparés par des virgules, sans distinction de casse. Utilisez home pour une personne ou un traceur, on pour un capteur binaire, ou l'état exact de votre capteur (p. ex. le nom d'une zone)."
+        }
+      },
+      "fixed_time": {
+        "title": "Heure du rappel",
+        "description": "Sans entité de présence, le rappel pour rentrer le bac est envoyé à cette heure.",
+        "data": {
+          "pickup_time": "Heure du rappel"
+        }
+      }
+    },
+    "error": {
+      "notify_not_found": "Service de notification introuvable.",
+      "no_waste": "Saisissez au moins un type de déchet.",
+      "bin_not_in_waste": "Chaque type avec bac doit aussi figurer parmi les types de déchets."
+    }
+  },
+  "entity": {
+    "switch": {
+      "bin_out": {
+        "name": "Bac sorti"
+      }
+    },
+    "sensor": {
+      "next_collection": {
+        "name": "Prochaine collecte"
+      }
+    }
+  }
+}

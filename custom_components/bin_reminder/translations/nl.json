@@ -1,0 +1,151 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Meldingen",
+        "description": "Waar de herinneringen naartoe gaan en wanneer je de dag ervoor een melding krijgt.",
+        "data": {
+          "name": "Naam",
+          "notify_service": "Meldingsservice (mobiele app)",
+          "evening_time": "Tijdstip van de melding de avond ervoor"
+        },
+        "data_description": {
+          "notify_service": "Kies de service notify.mobile_app_* van je telefoon.",
+          "evening_time": "Op dit tijdstip ontvang je de lijst met wat morgen wordt opgehaald."
+        }
+      },
+      "waste": {
+        "title": "Afval en containers",
+        "description": "Noem alle soorten afval die worden opgehaald (gescheiden door komma's, bijv. papier, gft, glas). Geef daarna aan voor welke een container buiten moet; de rest (bijv. zakken) wordt alleen in de melding genoemd.",
+        "data": {
+          "waste_types": "Soorten afval",
+          "bin_types": "Soorten met container"
+        }
+      },
+      "schedule": {
+        "title": "Weekschema",
+        "description": "Kies het afval dat op elke weekdag wordt opgehaald. Laat een dag leeg als er niets wordt opgehaald.",
+        "data": {
+          "mon": "Maandag",
+          "tue": "Dinsdag",
+          "wed": "Woensdag",
+          "thu": "Donderdag",
+          "fri": "Vrijdag",
+          "sat": "Zaterdag",
+          "sun": "Zondag"
+        }
+      },
+      "presence": {
+        "title": "Herinnering om binnen te halen",
+        "description": "Optioneel. Kies een entiteit die aangeeft of je thuis bent (persoon, apparaattracker, sensor…). De herinnering om de container binnen te halen wordt verstuurd als je thuis bent. Laat leeg om hem op een vast tijdstip te ontvangen.",
+        "data": {
+          "presence_entity": "Aanwezigheidsentiteit (optioneel)"
+        }
+      },
+      "tracking": {
+        "title": "Aanwezigheidscontrole",
+        "description": "Vanaf de starttijd wordt de entiteit met regelmatige tussenpozen gecontroleerd tot het einde van de dag. Zodra die aangeeft dat je thuis bent, wordt de herinnering verstuurd.",
+        "data": {
+          "pickup_time": "Begin met controleren om",
+          "check_interval": "Controleer elke (minuten)",
+          "home_states": "Statussen die „thuis” betekenen"
+        },
+        "data_description": {
+          "home_states": "Gescheiden door komma's, hoofdletterongevoelig. Gebruik home voor een persoon of apparaattracker, on voor een binaire sensor, of de exacte status van je sensor (bijv. een zonenaam)."
+        }
+      },
+      "fixed_time": {
+        "title": "Tijdstip van de herinnering",
+        "description": "Zonder aanwezigheidsentiteit wordt de herinnering om de container binnen te halen op dit tijdstip verstuurd.",
+        "data": {
+          "pickup_time": "Tijdstip van de herinnering"
+        }
+      }
+    },
+    "error": {
+      "notify_not_found": "Meldingsservice niet gevonden.",
+      "no_waste": "Voer minstens één soort afval in.",
+      "bin_not_in_waste": "Elke containersoort moet ook bij de soorten afval staan."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Meldingen",
+        "description": "Waar de herinneringen naartoe gaan en wanneer je de dag ervoor een melding krijgt.",
+        "data": {
+          "notify_service": "Meldingsservice (mobiele app)",
+          "evening_time": "Tijdstip van de melding de avond ervoor"
+        },
+        "data_description": {
+          "notify_service": "Kies de service notify.mobile_app_* van je telefoon.",
+          "evening_time": "Op dit tijdstip ontvang je de lijst met wat morgen wordt opgehaald."
+        }
+      },
+      "waste": {
+        "title": "Afval en containers",
+        "description": "Noem alle soorten afval die worden opgehaald (gescheiden door komma's, bijv. papier, gft, glas). Geef daarna aan voor welke een container buiten moet; de rest (bijv. zakken) wordt alleen in de melding genoemd.",
+        "data": {
+          "waste_types": "Soorten afval",
+          "bin_types": "Soorten met container"
+        }
+      },
+      "schedule": {
+        "title": "Weekschema",
+        "description": "Kies het afval dat op elke weekdag wordt opgehaald. Laat een dag leeg als er niets wordt opgehaald.",
+        "data": {
+          "mon": "Maandag",
+          "tue": "Dinsdag",
+          "wed": "Woensdag",
+          "thu": "Donderdag",
+          "fri": "Vrijdag",
+          "sat": "Zaterdag",
+          "sun": "Zondag"
+        }
+      },
+      "presence": {
+        "title": "Herinnering om binnen te halen",
+        "description": "Optioneel. Kies een entiteit die aangeeft of je thuis bent (persoon, apparaattracker, sensor…). De herinnering om de container binnen te halen wordt verstuurd als je thuis bent. Laat leeg om hem op een vast tijdstip te ontvangen.",
+        "data": {
+          "presence_entity": "Aanwezigheidsentiteit (optioneel)"
+        }
+      },
+      "tracking": {
+        "title": "Aanwezigheidscontrole",
+        "description": "Vanaf de starttijd wordt de entiteit met regelmatige tussenpozen gecontroleerd tot het einde van de dag. Zodra die aangeeft dat je thuis bent, wordt de herinnering verstuurd.",
+        "data": {
+          "pickup_time": "Begin met controleren om",
+          "check_interval": "Controleer elke (minuten)",
+          "home_states": "Statussen die „thuis” betekenen"
+        },
+        "data_description": {
+          "home_states": "Gescheiden door komma's, hoofdletterongevoelig. Gebruik home voor een persoon of apparaattracker, on voor een binaire sensor, of de exacte status van je sensor (bijv. een zonenaam)."
+        }
+      },
+      "fixed_time": {
+        "title": "Tijdstip van de herinnering",
+        "description": "Zonder aanwezigheidsentiteit wordt de herinnering om de container binnen te halen op dit tijdstip verstuurd.",
+        "data": {
+          "pickup_time": "Tijdstip van de herinnering"
+        }
+      }
+    },
+    "error": {
+      "notify_not_found": "Meldingsservice niet gevonden.",
+      "no_waste": "Voer minstens één soort afval in.",
+      "bin_not_in_waste": "Elke containersoort moet ook bij de soorten afval staan."
+    }
+  },
+  "entity": {
+    "switch": {
+      "bin_out": {
+        "name": "Container buiten"
+      }
+    },
+    "sensor": {
+      "next_collection": {
+        "name": "Volgende ophaling"
+      }
+    }
+  }
+}

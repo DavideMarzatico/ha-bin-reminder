@@ -1,0 +1,151 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Notifiche",
+        "description": "Dove inviare i promemoria e a che ora avvisarti il giorno prima.",
+        "data": {
+          "name": "Nome",
+          "notify_service": "Servizio di notifica (app mobile)",
+          "evening_time": "Orario della notifica del giorno prima"
+        },
+        "data_description": {
+          "notify_service": "Scegli il servizio notify.mobile_app_* del tuo telefono.",
+          "evening_time": "A quest'ora ricevi l'elenco dei rifiuti di domani."
+        }
+      },
+      "waste": {
+        "title": "Rifiuti e bidoni",
+        "description": "Elenca tutti i tipi di rifiuto che vengono ritirati (separati da virgola, es. carta, umido, vetro). Poi indica quali richiedono di mettere fuori un bidone; gli altri (es. i sacchi) compaiono solo nella notifica.",
+        "data": {
+          "waste_types": "Tipi di rifiuto",
+          "bin_types": "Tipi che richiedono un bidone"
+        }
+      },
+      "schedule": {
+        "title": "Calendario settimanale",
+        "description": "Scegli i rifiuti ritirati in ogni giorno della settimana. Lascia vuoto un giorno senza ritiro.",
+        "data": {
+          "mon": "Lunedì",
+          "tue": "Martedì",
+          "wed": "Mercoledì",
+          "thu": "Giovedì",
+          "fri": "Venerdì",
+          "sat": "Sabato",
+          "sun": "Domenica"
+        }
+      },
+      "presence": {
+        "title": "Promemoria di ritiro del bidone",
+        "description": "Facoltativo. Scegli un'entità che indica se sei a casa (persona, tracker, sensore...). Il promemoria per ritirare il bidone arriva quando sei a casa. Lascia vuoto per riceverlo a un orario fisso.",
+        "data": {
+          "presence_entity": "Entità di presenza (facoltativa)"
+        }
+      },
+      "tracking": {
+        "title": "Controllo della presenza",
+        "description": "Dall'orario di inizio l'entità viene controllata a intervalli regolari fino a fine giornata. Appena risulti a casa, parte il promemoria.",
+        "data": {
+          "pickup_time": "Inizia a controllare alle",
+          "check_interval": "Controlla ogni (minuti)",
+          "home_states": "Stati che significano \"a casa\""
+        },
+        "data_description": {
+          "home_states": "Separati da virgola, senza distinzione tra maiuscole e minuscole. Usa home per una persona o un tracker, on per un sensore binario, oppure lo stato esatto del tuo sensore (es. il nome di una zona)."
+        }
+      },
+      "fixed_time": {
+        "title": "Orario del promemoria",
+        "description": "Senza un'entità di presenza, il promemoria per ritirare il bidone arriva a quest'ora.",
+        "data": {
+          "pickup_time": "Orario del promemoria"
+        }
+      }
+    },
+    "error": {
+      "notify_not_found": "Servizio di notifica non trovato.",
+      "no_waste": "Inserisci almeno un tipo di rifiuto.",
+      "bin_not_in_waste": "Ogni tipo con bidone deve essere anche tra i tipi di rifiuto."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Notifiche",
+        "description": "Dove inviare i promemoria e a che ora avvisarti il giorno prima.",
+        "data": {
+          "notify_service": "Servizio di notifica (app mobile)",
+          "evening_time": "Orario della notifica del giorno prima"
+        },
+        "data_description": {
+          "notify_service": "Scegli il servizio notify.mobile_app_* del tuo telefono.",
+          "evening_time": "A quest'ora ricevi l'elenco dei rifiuti di domani."
+        }
+      },
+      "waste": {
+        "title": "Rifiuti e bidoni",
+        "description": "Elenca tutti i tipi di rifiuto che vengono ritirati (separati da virgola, es. carta, umido, vetro). Poi indica quali richiedono di mettere fuori un bidone; gli altri (es. i sacchi) compaiono solo nella notifica.",
+        "data": {
+          "waste_types": "Tipi di rifiuto",
+          "bin_types": "Tipi che richiedono un bidone"
+        }
+      },
+      "schedule": {
+        "title": "Calendario settimanale",
+        "description": "Scegli i rifiuti ritirati in ogni giorno della settimana. Lascia vuoto un giorno senza ritiro.",
+        "data": {
+          "mon": "Lunedì",
+          "tue": "Martedì",
+          "wed": "Mercoledì",
+          "thu": "Giovedì",
+          "fri": "Venerdì",
+          "sat": "Sabato",
+          "sun": "Domenica"
+        }
+      },
+      "presence": {
+        "title": "Promemoria di ritiro del bidone",
+        "description": "Facoltativo. Scegli un'entità che indica se sei a casa (persona, tracker, sensore...). Il promemoria per ritirare il bidone arriva quando sei a casa. Lascia vuoto per riceverlo a un orario fisso.",
+        "data": {
+          "presence_entity": "Entità di presenza (facoltativa)"
+        }
+      },
+      "tracking": {
+        "title": "Controllo della presenza",
+        "description": "Dall'orario di inizio l'entità viene controllata a intervalli regolari fino a fine giornata. Appena risulti a casa, parte il promemoria.",
+        "data": {
+          "pickup_time": "Inizia a controllare alle",
+          "check_interval": "Controlla ogni (minuti)",
+          "home_states": "Stati che significano \"a casa\""
+        },
+        "data_description": {
+          "home_states": "Separati da virgola, senza distinzione tra maiuscole e minuscole. Usa home per una persona o un tracker, on per un sensore binario, oppure lo stato esatto del tuo sensore (es. il nome di una zona)."
+        }
+      },
+      "fixed_time": {
+        "title": "Orario del promemoria",
+        "description": "Senza un'entità di presenza, il promemoria per ritirare il bidone arriva a quest'ora.",
+        "data": {
+          "pickup_time": "Orario del promemoria"
+        }
+      }
+    },
+    "error": {
+      "notify_not_found": "Servizio di notifica non trovato.",
+      "no_waste": "Inserisci almeno un tipo di rifiuto.",
+      "bin_not_in_waste": "Ogni tipo con bidone deve essere anche tra i tipi di rifiuto."
+    }
+  },
+  "entity": {
+    "switch": {
+      "bin_out": {
+        "name": "Bidone fuori"
+      }
+    },
+    "sensor": {
+      "next_collection": {
+        "name": "Prossimo ritiro"
+      }
+    }
+  }
+}

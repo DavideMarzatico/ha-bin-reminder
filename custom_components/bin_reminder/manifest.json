@@ -1,0 +1,12 @@
+{
+  "domain": "bin_reminder",
+  "name": "Bin Reminder",
+  "codeowners": [],
+  "config_flow": true,
+  "documentation": "https://github.com/YOUR_USER/ha-bin-reminder",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/YOUR_USER/ha-bin-reminder/issues",
+  "requirements": [],
+  "version": "1.0.0"
+}

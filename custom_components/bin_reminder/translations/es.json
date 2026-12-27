@@ -1,0 +1,151 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Notificaciones",
+        "description": "Dónde enviar los recordatorios y a qué hora avisarte el día anterior.",
+        "data": {
+          "name": "Nombre",
+          "notify_service": "Servicio de notificación (app móvil)",
+          "evening_time": "Hora de la notificación de la víspera"
+        },
+        "data_description": {
+          "notify_service": "Elige el servicio notify.mobile_app_* de tu teléfono.",
+          "evening_time": "A esta hora recibes la lista de lo que se recoge mañana."
+        }
+      },
+      "waste": {
+        "title": "Residuos y contenedores",
+        "description": "Enumera todos los tipos de residuo que se recogen (separados por comas, p. ej. papel, orgánico, vidrio). Después indica cuáles requieren sacar un contenedor; los demás (p. ej. bolsas) solo aparecen en la notificación.",
+        "data": {
+          "waste_types": "Tipos de residuo",
+          "bin_types": "Tipos que requieren contenedor"
+        }
+      },
+      "schedule": {
+        "title": "Calendario semanal",
+        "description": "Elige los residuos que se recogen cada día de la semana. Deja vacío un día sin recogida.",
+        "data": {
+          "mon": "Lunes",
+          "tue": "Martes",
+          "wed": "Miércoles",
+          "thu": "Jueves",
+          "fri": "Viernes",
+          "sat": "Sábado",
+          "sun": "Domingo"
+        }
+      },
+      "presence": {
+        "title": "Recordatorio para meter el contenedor",
+        "description": "Opcional. Elige una entidad que indique si estás en casa (persona, rastreador, sensor…). El recordatorio para meter el contenedor se envía cuando estás en casa. Déjala vacía para recibirlo a una hora fija.",
+        "data": {
+          "presence_entity": "Entidad de presencia (opcional)"
+        }
+      },
+      "tracking": {
+        "title": "Control de presencia",
+        "description": "Desde la hora de inicio, la entidad se comprueba a intervalos regulares hasta el final del día. En cuanto indica que estás en casa, se envía el recordatorio.",
+        "data": {
+          "pickup_time": "Empezar a comprobar a las",
+          "check_interval": "Comprobar cada (minutos)",
+          "home_states": "Estados que significan «en casa»"
+        },
+        "data_description": {
+          "home_states": "Separados por comas, sin distinguir mayúsculas y minúsculas. Usa home para una persona o rastreador, on para un sensor binario, o el estado exacto de tu sensor (p. ej. el nombre de una zona)."
+        }
+      },
+      "fixed_time": {
+        "title": "Hora del recordatorio",
+        "description": "Sin una entidad de presencia, el recordatorio para meter el contenedor se envía a esta hora.",
+        "data": {
+          "pickup_time": "Hora del recordatorio"
+        }
+      }
+    },
+    "error": {
+      "notify_not_found": "Servicio de notificación no encontrado.",
+      "no_waste": "Introduce al menos un tipo de residuo.",
+      "bin_not_in_waste": "Cada tipo con contenedor debe estar también entre los tipos de residuo."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Notificaciones",
+        "description": "Dónde enviar los recordatorios y a qué hora avisarte el día anterior.",
+        "data": {
+          "notify_service": "Servicio de notificación (app móvil)",
+          "evening_time": "Hora de la notificación de la víspera"
+        },
+        "data_description": {
+          "notify_service": "Elige el servicio notify.mobile_app_* de tu teléfono.",
+          "evening_time": "A esta hora recibes la lista de lo que se recoge mañana."
+        }
+      },
+      "waste": {
+        "title": "Residuos y contenedores",
+        "description": "Enumera todos los tipos de residuo que se recogen (separados por comas, p. ej. papel, orgánico, vidrio). Después indica cuáles requieren sacar un contenedor; los demás (p. ej. bolsas) solo aparecen en la notificación.",
+        "data": {
+          "waste_types": "Tipos de residuo",
+          "bin_types": "Tipos que requieren contenedor"
+        }
+      },
+      "schedule": {
+        "title": "Calendario semanal",
+        "description": "Elige los residuos que se recogen cada día de la semana. Deja vacío un día sin recogida.",
+        "data": {
+          "mon": "Lunes",
+          "tue": "Martes",
+          "wed": "Miércoles",
+          "thu": "Jueves",
+          "fri": "Viernes",
+          "sat": "Sábado",
+          "sun": "Domingo"
+        }
+      },
+      "presence": {
+        "title": "Recordatorio para meter el contenedor",
+        "description": "Opcional. Elige una entidad que indique si estás en casa (persona, rastreador, sensor…). El recordatorio para meter el contenedor se envía cuando estás en casa. Déjala vacía para recibirlo a una hora fija.",
+        "data": {
+          "presence_entity": "Entidad de presencia (opcional)"
+        }
+      },
+      "tracking": {
+        "title": "Control de presencia",
+        "description": "Desde la hora de inicio, la entidad se comprueba a intervalos regulares hasta el final del día. En cuanto indica que estás en casa, se envía el recordatorio.",
+        "data": {
+          "pickup_time": "Empezar a comprobar a las",
+          "check_interval": "Comprobar cada (minutos)",
+          "home_states": "Estados que significan «en casa»"
+        },
+        "data_description": {
+          "home_states": "Separados por comas, sin distinguir mayúsculas y minúsculas. Usa home para una persona o rastreador, on para un sensor binario, o el estado exacto de tu sensor (p. ej. el nombre de una zona)."
+        }
+      },
+      "fixed_time": {
+        "title": "Hora del recordatorio",
+        "description": "Sin una entidad de presencia, el recordatorio para meter el contenedor se envía a esta hora.",
+        "data": {
+          "pickup_time": "Hora del recordatorio"
+        }
+      }
+    },
+    "error": {
+      "notify_not_found": "Servicio de notificación no encontrado.",
+      "no_waste": "Introduce al menos un tipo de residuo.",
+      "bin_not_in_waste": "Cada tipo con contenedor debe estar también entre los tipos de residuo."
+    }
+  },
+  "entity": {
+    "switch": {
+      "bin_out": {
+        "name": "Contenedor fuera"
+      }
+    },
+    "sensor": {
+      "next_collection": {
+        "name": "Próxima recogida"
+      }
+    }
+  }
+}
