@@ -1,111 +1,151 @@
-# Bin Reminder for Home Assistant
+<p align="center">
+  <img src="docs/images/hero.png" alt="Bin Reminder: waste collection reminders for Home Assistant" width="100%">
+</p>
 
-[![Ko-fi](https://img.shields.io/badge/Ko--fi-support-ff5e5b?logo=ko-fi&logoColor=white)](https://ko-fi.com/marza28)
+<p align="center">
+  <a href="https://hacs.xyz"><img src="https://img.shields.io/badge/HACS-Custom-orange.svg" alt="HACS Custom"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT"></a>
+  <a href="https://ko-fi.com/marza28"><img src="https://img.shields.io/badge/Ko--fi-support-ff5e5b?logo=ko-fi&logoColor=white" alt="Support on Ko-fi"></a>
+</p>
 
-Waste collection reminders with actionable notifications. No sensors on the bins: you answer from the notification.
+<p align="center">
+  <a href="https://my.home-assistant.io/redirect/hacs_repository/?owner=DavideMarzatico&repository=ha-bin-reminder&category=integration"><img src="https://my.home-assistant.io/badges/hacs_repository.svg" alt="Open your Home Assistant instance and open this repository in HACS."></a>
+</p>
+
+**Bin Reminder** asks you the evening before what you put out, and reminds you to bring the bin back in when you are home. **No sensors on the bins**: you answer from the notification, and everything is configured from the UI.
 
 ## How it works
 
-1. **The evening before**, at the time you choose, a notification lists everything that will be collected the next day. For the types that need a bin put out, it has buttons to say what you put out (*Put out* / *Not needed* for one bin; *Both* / *Only X* / *Only Y* for two; *All* / *Not needed* for more). Bags and other waste that you put out directly are only listed.
-2. **The next day**, if you put a bin out, you get a reminder to bring it in, with *Done*, *In 2 hours*, *In 6 hours*:
-   - **With a presence entity**: from a start time you choose, the entity is checked every N minutes. As soon as it shows you at home, the reminder is sent. The check stops at the end of the day.
-   - **Without a presence entity**: the reminder is sent at a fixed time you choose.
+<img src="docs/images/how-it-works.png" alt="The four steps: evening notification, tap an answer, wait until you are home, bring the bin in" width="100%">
 
-If the reminder cannot be delivered (for example the phone is offline), it is retried every 5 minutes until the end of the day.
+### The evening before
+
+At the time you choose you get the list of what is collected tomorrow, with buttons to say which bins you put out. Bags and other waste that you put out directly are only listed.
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/images/notification-evening.png" alt="Notification with Put out and Not needed buttons" width="420"><br><sub>One bin</sub></td>
+    <td align="center"><img src="docs/images/notification-two-bins.png" alt="Notification with Both, Only organic and Only glass buttons" width="420"><br><sub>Two bins</sub></td>
+  </tr>
+</table>
+
+With three or more bins the buttons are *All of them* / *Not needed*.
+
+### The next day
+
+<table>
+  <tr>
+    <td valign="top">
+
+If you put a bin out, you get a reminder to bring it in, with *Done*, *In 2 hours* and *In 6 hours*.
+
+- **With a presence entity**: from a start time you choose, it checks every N minutes and sends the reminder **as soon as you are home**.
+- **Without one**: the reminder is sent at a **fixed time**.
+
+    </td>
+    <td><img src="docs/images/notification-pickup.png" alt="Notification reminding to bring the bin in, with Done and snooze buttons" width="420"></td>
+  </tr>
+</table>
+
+<sub>The images are illustrations (Android style). On iOS the buttons appear by long-pressing the notification.</sub>
 
 ## Installation
 
-Copy `custom_components/bin_reminder` into your Home Assistant `config/custom_components/` folder and restart. It also works as a custom repository in HACS (Integrations → ⋮ → Custom repositories → category *Integration*).
+**With HACS** (recommended)
 
-Then **Settings → Devices & services → Add integration → Bin Reminder**.
+1. Press the **Open in HACS** button above, or in HACS open **⋮ → Custom repositories** and add `https://github.com/DavideMarzatico/ha-bin-reminder` with category **Integration**.
+2. Install **Bin Reminder** and restart Home Assistant.
+3. Go to **Settings → Devices & services → Add integration → Bin Reminder**.
 
-## Configuration
+<details>
+<summary>Manual installation</summary>
+
+Copy the folder `custom_components/bin_reminder` into the `config/custom_components/` folder of your Home Assistant, restart, then add the integration as above.
+
+</details>
+
+Requires Home Assistant **2024.12** or newer and the **Companion app** on your phone (`notify.mobile_app_<your phone>`).
+
+## Setup
+
+<img src="docs/images/schedule.png" alt="Weekly schedule example: waste per day, with the types that need a bin highlighted" width="100%">
 
 The setup asks, in order:
 
-1. **Notifications**: the `notify.mobile_app_*` service of your phone and the time of the evening-before notification.
+1. **Notifications**: your `notify.mobile_app_*` service and the time of the evening-before notification.
 2. **Waste and bins**: all the types of waste collected (e.g. `paper, organic, glass, plastic`) and which of them need a bin put out (e.g. `organic, glass`).
-3. **Weekly schedule**: for each weekday, the waste collected.
-4. **Bring-in reminder** (optional): the presence entity. Any entity works (person, device tracker, binary sensor, a car geofence sensor...). Leave it empty to use a fixed time.
-5. **Presence tracking** (if you picked an entity): start time, check interval in minutes, and the states that mean "at home" (comma separated, case-insensitive; default `home, on`). For a sensor that reports a name, such as a geofence, use that name (e.g. `Casa`).
-   **Reminder time** (if you did not): the fixed time of the reminder.
+3. **Weekly schedule**: the waste collected on each weekday.
+4. **Presence** (optional): an entity that tells whether you are home. If you pick one, you also set the **start time**, how often to check, and the states that mean "at home". If you skip it, you set the **time of the reminder**.
 
-Everything can be changed later from the integration's **Configure** button.
+Everything can be edited later with the **Configure** button of the integration.
+
+<details>
+<summary>Which presence entity and which "at home" states?</summary>
+
+Any entity works. Set the "at home" states according to what it reports (comma separated, case-insensitive, default `home, on`):
+
+| Entity | "At home" state |
+| --- | --- |
+| `person.*`, `device_tracker.*` | `home` |
+| `binary_sensor.*` (presence) | `on` |
+| a sensor that reports a name, e.g. a car geofence | that name, e.g. `Casa` |
+
+If the entity is `unknown` or `unavailable` it counts as "not home" and is checked again at the next interval. The checks stop at the end of the day and start again the next day if the bin is still out.
+
+</details>
 
 ## Entities
 
 | Entity | Description |
 | --- | --- |
 | `switch.<name>_bin_put_out` | On while a bin is out. Turned on by the notification buttons and off by *Done*; you can also toggle it by hand. The attribute `bins` lists which ones. |
-| `sensor.<name>_next_collection` | Date of the next collection, with the attributes `waste` and `bins`. |
+| `sensor.<name>_next_collection` | Date of the next collection. Attributes: `waste` (everything collected) and `bins` (the ones that need a bin). |
 
-## Notes
+## Languages
 
-- If you have two bins on the same day, dismissing the notification without pressing a button means you put nothing out.
+Notifications and setup screens follow the Home Assistant language: English, Italiano, Deutsch, Español, Français, Português and Nederlands (English as fallback). Translations are in `custom_components/bin_reminder/translations/`: corrections and new languages are welcome.
+
+<details>
+<summary>Notes and troubleshooting</summary>
+
 - The bin stays marked as out, and the reminder repeats on the following days, until you press *Done* or turn the switch off.
+- With two bins on the same day, dismissing the notification without pressing a button means nothing was put out.
+- If a notification cannot be delivered (for example the phone is offline), it is retried every 5 minutes until the end of the day.
 - Snoozed reminders (2 h / 6 h) are kept in memory and are lost if Home Assistant restarts.
-- The notification texts and the setup screens follow the Home Assistant language: English, Italiano, Deutsch, Español, Français, Português and Nederlands (English as fallback).
-- On iOS the buttons appear by long-pressing the notification.
+- Collection days are fixed by weekday: holiday changes are not handled, use the switch by hand in those cases.
+- **No notification arrives**: check that `notify.mobile_app_...` exists under *Developer tools → Actions* and that the Companion app can receive notifications.
+- **The reminder never arrives with a presence entity**: check in *Developer tools → States* what the entity reports when you are home, and that it matches one of the "at home" states.
+
+</details>
 
 ## Support
 
-If you find this integration useful, you can support its development with a small donation:
+If you find this integration useful, you can support its development:
 
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-support-ff5e5b?logo=ko-fi&logoColor=white)](https://ko-fi.com/marza28)
+
+## License
+
+[MIT](LICENSE)
 
 ---
 
-# Bin Reminder per Home Assistant (italiano)
+<details>
+<summary><b>Italiano</b></summary>
 
-[![Ko-fi](https://img.shields.io/badge/Ko--fi-support-ff5e5b?logo=ko-fi&logoColor=white)](https://ko-fi.com/marza28)
+### Bin Reminder per Home Assistant
 
-Promemoria per la raccolta rifiuti con notifiche azionabili. Nessun sensore sui bidoni: rispondi dalla notifica.
+La sera prima ti chiede cosa metti fuori, e ti ricorda di ritirare il bidone quando sei a casa. **Nessun sensore sui bidoni**: rispondi dalla notifica, e tutto si configura da interfaccia.
 
-## Come funziona
+1. **La sera prima**, all'orario scelto, una notifica elenca i rifiuti ritirati il giorno dopo, con i tasti per dire quali bidoni hai messo fuori. I sacchi e gli altri rifiuti che metti fuori direttamente compaiono solo nell'elenco.
+2. **Il giorno dopo**, se hai messo fuori un bidone, arriva il promemoria per ritirarlo, con *Ritirato*, *Tra 2 ore* e *Tra 6 ore*:
+   - **con un'entità di presenza** (persona, tracker, sensore, geofence dell'auto) controlla ogni N minuti dall'orario di inizio e ti avvisa appena sei a casa;
+   - **senza entità** ti avvisa a un orario fisso.
 
-1. **La sera prima**, all'orario scelto, una notifica elenca tutto ciò che verrà ritirato il giorno dopo. Per i tipi che richiedono un bidone ci sono i tasti per dire cosa hai messo fuori (*Messo fuori* / *Non serve* per un bidone; *Entrambi* / *Solo X* / *Solo Y* per due; *Tutti* / *Non serve* per più). I sacchi e gli altri rifiuti che metti fuori direttamente compaiono solo nell'elenco.
-2. **Il giorno dopo**, se hai messo fuori un bidone, arriva il promemoria per ritirarlo, con *Ritirato*, *Tra 2 ore*, *Tra 6 ore*:
-   - **Con un'entità di presenza**: dall'orario di inizio scelto, l'entità viene controllata ogni N minuti. Appena risulti a casa, parte il promemoria. Il controllo finisce a fine giornata.
-   - **Senza entità di presenza**: il promemoria arriva a un orario fisso scelto da te.
+**Installazione**: premi il pulsante **Open in HACS** in alto, oppure in HACS apri **⋮ → Repository personalizzati**, aggiungi `https://github.com/DavideMarzatico/ha-bin-reminder` come **Integrazione**, installa e riavvia. Poi **Impostazioni → Dispositivi e servizi → Aggiungi integrazione → Bin Reminder**. Servono Home Assistant 2024.12 o più recente e l'app Companion sul telefono.
 
-Se il promemoria non si riesce a consegnare (ad esempio telefono offline), viene ritentato ogni 5 minuti fino a fine giornata.
+**Configurazione**: servizio di notifica e orario della sera prima, tipi di rifiuto e quali richiedono un bidone, calendario settimanale, poi presenza (facoltativa) oppure orario fisso. Per un sensore che riporta un nome, come un geofence, indica quel nome come stato "a casa" (es. `Casa`).
 
-## Installazione
+Il bidone resta segnato come fuori, e il promemoria si ripete nei giorni successivi, finché non premi *Ritirato*.
 
-Copia `custom_components/bin_reminder` in `config/custom_components/` di Home Assistant e riavvia. Funziona anche come repository personalizzato di HACS (Integrazioni → ⋮ → Repository personalizzati → categoria *Integrazione*).
-
-Poi **Impostazioni → Dispositivi e servizi → Aggiungi integrazione → Bin Reminder**.
-
-## Configurazione
-
-La procedura chiede, in ordine:
-
-1. **Notifiche**: il servizio `notify.mobile_app_*` del telefono e l'orario della notifica del giorno prima.
-2. **Rifiuti e bidoni**: tutti i tipi di rifiuto ritirati (es. `carta, umido, vetro, plastica`) e quali richiedono un bidone (es. `umido, vetro`).
-3. **Calendario settimanale**: per ogni giorno, i rifiuti ritirati.
-4. **Promemoria di ritiro** (facoltativo): l'entità di presenza. Va bene qualsiasi entità (persona, tracker, sensore binario, sensore geofence dell'auto...). Lascia vuoto per usare un orario fisso.
-5. **Controllo della presenza** (se hai scelto un'entità): orario di inizio, intervallo in minuti e stati che significano "a casa" (separati da virgola, senza distinzione di maiuscole; default `home, on`). Per un sensore che riporta un nome, come un geofence, usa quel nome (es. `Casa`).
-   **Orario del promemoria** (se non l'hai scelta): l'orario fisso.
-
-Tutto si può modificare dopo dal pulsante **Configura** dell'integrazione.
-
-## Entità
-
-| Entità | Descrizione |
-| --- | --- |
-| `switch.<nome>_bidone_fuori` | Acceso finché un bidone è fuori. Lo accendono i tasti della notifica e lo spegne *Ritirato*; puoi anche cambiarlo a mano. L'attributo `bins` elenca quali. |
-| `sensor.<nome>_prossimo_ritiro` | Data del prossimo ritiro, con gli attributi `waste` e `bins`. |
-
-## Note
-
-- Con due bidoni nello stesso giorno, chiudere la notifica senza premere nulla significa che non hai messo fuori niente.
-- Il bidone resta segnato come fuori, e il promemoria si ripete nei giorni successivi, finché non premi *Ritirato* o spegni l'interruttore.
-- I promemoria rimandati (2 h / 6 h) sono tenuti in memoria e si perdono se Home Assistant si riavvia.
-- I testi delle notifiche e le schermate di configurazione seguono la lingua di Home Assistant: inglese, italiano, tedesco, spagnolo, francese, portoghese e olandese (inglese come riserva).
-- Su iOS i tasti compaiono tenendo premuto sulla notifica.
-
-## Supporto
-
-Se l'integrazione ti è utile, puoi sostenerne lo sviluppo con una piccola donazione:
-
-[![Ko-fi](https://img.shields.io/badge/Ko--fi-support-ff5e5b?logo=ko-fi&logoColor=white)](https://ko-fi.com/marza28)
+</details>
