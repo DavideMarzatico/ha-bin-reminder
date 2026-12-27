@@ -1,6 +1,6 @@
 # Bin Reminder for Home Assistant
 
-[![PayPal](https://img.shields.io/badge/PayPal-donate-00457C?logo=paypal&logoColor=white)](https://paypal.me/DavideMarzatico192)
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-support-ff5e5b?logo=ko-fi&logoColor=white)](https://ko-fi.com/marza28)
 
 Waste collection reminders with actionable notifications. No sensors on the bins: you answer from the notification.
 
@@ -51,13 +51,13 @@ Everything can be changed later from the integration's **Configure** button.
 
 If you find this integration useful, you can support its development with a small donation:
 
-[![PayPal](https://img.shields.io/badge/PayPal-donate-00457C?logo=paypal&logoColor=white)](https://paypal.me/DavideMarzatico192)
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-support-ff5e5b?logo=ko-fi&logoColor=white)](https://ko-fi.com/marza28)
 
 ---
 
 # Bin Reminder per Home Assistant (italiano)
 
-[![PayPal](https://img.shields.io/badge/PayPal-donate-00457C?logo=paypal&logoColor=white)](https://paypal.me/DavideMarzatico192)
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-support-ff5e5b?logo=ko-fi&logoColor=white)](https://ko-fi.com/marza28)
 
 Promemoria per la raccolta rifiuti con notifiche azionabili. Nessun sensore sui bidoni: rispondi dalla notifica.
 
@@ -108,4 +108,4 @@ Tutto si può modificare dopo dal pulsante **Configura** dell'integrazione.
 
 Se l'integrazione ti è utile, puoi sostenerne lo sviluppo con una piccola donazione:
 
-[![PayPal](https://img.shields.io/badge/PayPal-donate-00457C?logo=paypal&logoColor=white)](https://paypal.me/DavideMarzatico192)
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-support-ff5e5b?logo=ko-fi&logoColor=white)](https://ko-fi.com/marza28)
